@@ -1,0 +1,64 @@
+{%extends 'twitter_app/base.html'%}
+{%load static%}
+{%block content%}
+<div class="container mt-5">
+    <h1 class="blue-head"><a href="{%url 'tweets-home'%}">Feed</a> / Tweet</h1>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm mt-2 bg-dark text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div class="d-flex">
+                            <img src="{{ object.author.profile.image.url }}" alt="itismiracled"
+                                class="rounded-circle inline" width="24px" height="24px">
+                            <h6>@{{object.author.username}}</h6>
+                        </div>
+                        <div class="mx-2 d-flex justify-content-between">
+
+                            <a href="{%url 'tweet_update' object.pk %}" class="mx-2"><i class="bi bi-pencil"></i></a>
+                            <form action="{%url 'tweet_delete' object.pk %}" method="post">
+                                {%csrf_token%}
+                                <a href="{%url 'tweet_delete' object.pk %}" class="mx-2"><i class="bi bi-trash"></i></a>
+                            </form>
+                        </div>
+
+                    </div>
+
+                    <p>{{object.content}}</p>
+                    <p class="text-muted small">{{object.date_posted|date:"M.d.y h:m a"}}</p>
+
+                    <div class="d-flex justify-content-between">
+                        <form action="{% url 'put_likes' object.pk %}" method="post">
+                            {% csrf_token %}
+                            {% if request.user in object.likes.all %}
+                            <button class="btn btn-link p-0 m-0" type="submit">
+                                <i class="bi bi-heart-fill text-danger"></i> {{ object.likes.count }}
+                            </button>
+                            {% else %}
+                            <button class="btn btn-link p-0 m-0" type="submit">
+                                <i class="bi bi-heart"></i> {{ object.likes.count }}
+                            </button>
+                            {% endif %}
+                        </form>
+                        {% if object.author != user %}
+                        <form method="post" action="{% url 'follow' object.author.username %}">
+                            {% csrf_token %}
+                            {% if is_following %}
+                            <button type="submit" class="btn btn-danger">Unfollow</button>
+                            {% else %}
+                            <button type="submit" class="btn btn-primary">Follow</button>
+                            {% endif %}
+                        </form>
+                        {% endif %}
+
+
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

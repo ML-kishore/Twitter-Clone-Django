@@ -1,0 +1,16 @@
+{%extends 'twitter_app/base.html'%}
+{%load static%}
+{%load crispy_forms_tags%}
+{%block content%}
+<form action="" method="post" class="form-group my-2">
+    {%csrf_token%}
+    <div class="container bg-dark p-4">
+        <h1 class="blue-head">Update Tweet</h1>
+        
+        {{form | crispy}}
+        <button class="btn btn-outline-warning">Update</button>
+        <a href = "{%url 'tweet_detail' object.pk %}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{%endblock%}
+

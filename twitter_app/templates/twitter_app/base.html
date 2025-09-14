@@ -1,0 +1,131 @@
+{% load static %}
+{% load bootstrap5 %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Twitter Clone{% endblock %}</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Bootstrap -->
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    {% block extra_css %}
+    <style>
+        .sidebar-right{
+    width: 220px;
+    height: 100vh;
+    background-color: #070707;
+    padding: 20px;
+}
+.sidebar-right .nav-item{
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 18px;
+    color: #e9e6e6;
+    cursor: pointer;
+}
+    </style>
+    {% endblock %}
+</head>
+<body>
+    <div class="container-fluid bg-dark g-0">
+        <div class="row p-0 g-0">
+            
+            <!-- Left Sidebar -->
+            <div class="col-12 col-md-2">
+                <div class="sidebar d-flex flex-column w-100">
+                    <h1 class="h4 blue-head"><i class="bi bi-twitter"></i> Twitter</h1>
+                    <ul class="nav flex-column nav-pills">
+                        <li class="nav-item">
+                            <a href="{% url 'tweets-home' %}" class="nav-link">
+                                <i class="bi bi-house"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'create_profile' %}" class="nav-link">
+                                <i class="bi bi-person"></i> Profile
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'user_tweets' request.user %}" class="nav-link">
+                                <i class="bi bi-feather"></i> My Posts
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'analytics' %}" class="nav-link">
+                                <i class="bi bi-bar-chart-fill"></i> Analytics
+                            </a>
+                        </li>
+
+                        {% if not user.is_authenticated %}
+                            <li class="nav-item">
+                                <a href="{% url 'login' %}" class="nav-link">
+                                    <i class="bi bi-box-arrow-in-right"></i> Login
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{% url 'register' %}" class="nav-link">
+                                    <i class="bi bi-person-plus"></i> Register
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a href="{% url 'logout' %}" class="nav-link text-danger">
+                                    <i class="bi bi-box-arrow-left"></i> Logout
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <main class="col-12 col-md-8 p-2">
+                <div class="container content py-3">
+
+                    <!-- Django Messages -->
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <div class="col-12 col-md-2">
+                <div class="sidebar-right d-flex flex-column g-0">
+                    <div class="header mb-2 blue-head" style="font-size: 20px;">
+                        Welcome {{ user.username }}
+                    </div>
+                    <div class="border-bottom">
+                        <ul class="sidelist nav flex-column">
+                            <li class="nav-item"><a href="{%url 'new_tweet'%}" class="text-decoration-none text-white">New Post</a></li>
+                            <li class="nav-item"><a href="#" class="text-decoration-none text-white">Saved Posts</a></li>
+                            <li class="nav-item"><a href="#" class="text-decoration-none text-white">Premium</a></li>
+                            <li class="nav-item"><a href="#" class="text-decoration-none text-white">Announcements</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

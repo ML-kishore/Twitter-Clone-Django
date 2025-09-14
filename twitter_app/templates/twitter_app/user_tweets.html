@@ -1,0 +1,73 @@
+{%extends 'twitter_app/base.html'%}
+{%load static%}
+{%block content%}
+<div class="container mt-3">
+    <h1 class="blue-head">My Posts</h1>
+</div>
+
+<div class="container-fluid p-0 m-0">
+    <div class="row g-0">
+        {%if mytweets%}
+        {%for tweet in mytweets%}
+        <div class="col-md-12">
+            <div class="card shadow-sm mt-2 bg-dark text-white">
+
+                <div class="card-body">
+                    <a href="{%url 'tweet_detail' tweet.pk %}">
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex">
+                                <img src="{{tweet.author.profile.image.url}}" alt="" width="24px" height="24px" class="rounded-circle me-1">
+                                <h6>@{{tweet.author}}</h6>
+                            </div>
+                            
+                            <div class="mx-2 d-flex justify-content-between">
+                                <a href="{%url 'tweet_update' tweet.id %}" data-bs-toggle="tooltip"
+                                    data-bs-placement="top" title="Update tweet.." class="mx-2"><i
+                                        class="bi bi-pencil"></i></a>
+                                <form action="{% url 'tweet_delete' tweet.pk %}" method="post" class="d-inline">
+                                    {% csrf_token %}
+                                    <button class="btn btn-link p-0 m-0 text-danger" type="submit">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+                        {%if tweet.content|length > 30 %}
+                        <p>{{tweet.content|truncatechars:30}}<a href="{%url 'tweet_detail' tweet.pk %}"
+                                class="blue-head">View more...</a></p>
+
+                        {%else%}
+                        <p>{{tweet.content}}</p>
+                        {%endif%}
+
+                        <p class="text-muted small">{{tweet.date_posted|date:"M.d.y h:m a"}}</p>
+                        <form action="{%url 'put_likes' tweet.pk%}" method="post">
+                            {%csrf_token%}
+                            {%if request.user in tweet.likes.all %}
+                            <button type="submit" class="btn btn-link p-0 m-0">
+                                <i class="bi bi-heart-fill text-danger"></i> {{tweet.likes.count}}
+                            </button>
+                            {%else%}
+                            <button type="submit" class="btn btn-link p-0 m-0">
+                                <i class="bi bi-heart"></i> {{tweet.likes.count}}
+                            </button>
+                            {%endif%}
+                        </form>
+                        
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        {%endfor%}
+        {%else%}
+        <h5 class="text-white">No Posts yet...</h5>
+        {%endif%}
+    </div>
+
+    <a href="{%url 'new_tweet'%}" class="btn btn-primary tweet-create rounded-circle shadow-lg" type="button">+</a>
+</div>
+{%endblock%}

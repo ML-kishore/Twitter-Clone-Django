@@ -1,0 +1,73 @@
+body{
+    min-height: 100vh;
+    display: flex;
+
+}
+.sidebar{
+    background-color: #070707;
+    width: 220px;
+    height: 100vh;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+}
+.sidebar .nav-link{
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 18px;
+    color: #e9e6e6;
+    cursor: pointer;
+}
+.sidebar h4{
+    color: #1da1f2;
+}
+.sidebar .nav-link:hover{
+    background-color: #1da1f2;
+    color: #fff;
+}
+.content{
+    background-color: rgb(24, 23, 23);
+}
+.blue-head{
+    color: #1da1f2;
+}
+.tweet-create{
+    position: fixed;
+    bottom: 100px;
+    right: 50px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    font-size: 42px!important;
+    font-weight: bold!important;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 0 !important;
+    line-height: 1!important;
+}
+.media img .account-img{
+    height: 125px;
+    width: 125px;
+    margin-right: 16px;
+    margin-bottom: 21px;
+}
+.media{
+    display: flex;
+}
+.media-body{
+    margin: 10px;
+    background-color: #1da1f2;
+}
+.sidebar-right{
+    width: 220px;
+    height: 100vh;
+    background-color: #070707;
+    padding: 20px;
+}
+.sidebar-right .nav-item{
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 18px;
+    color: #e9e6e6;
+    cursor: pointer;
+}
